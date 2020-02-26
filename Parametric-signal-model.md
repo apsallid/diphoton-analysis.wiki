@@ -18,6 +18,11 @@ and then copy them in this style:
 <p>
 
 ```
+# Test your grid certificate
+grid-proxy-init -debug -verify
+# Are you a member of the CMS VO? 
+voms-proxy-init -voms cms --valid 168:00
+
 mkdir /eos/cms/store/user/apsallid/exodiphoton/Data2017 
 
 mkdir /eos/cms/store/user/apsallid/exodiphoton/Data2018
@@ -109,7 +114,85 @@ xrdcp root://cms-xrd-global.cern.ch//store/user/cawest/diphoton/969aff9/EGamma/c
 </p>
 </details>
 
+Now that we have the input we can prepare structure of directories to hold the files in our setup area (`CMSSW_10_2_13` at this moment). 
+```
+mkdir -p $CMSSW_BASE/src/diphoton-analysis/input/trees
+```
 
+We are ready to run the main code for this step. It takes as arguments the region, the year and 
+the output directory. Due to the fact that sampleList.hh loads a lot of 
+samples not needed for this step you can uncomment them and each time leave only initRSG, initHeavyHiggs and the data) and recompile. 
 
+<details><summary>Run the main code for this step</summary>
+<p>
 
+```
+prepareTrees.exe BB 2016 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+prepareTrees.exe BE 2016 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+prepareTrees.exe BB 2017 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+prepareTrees.exe BE 2017 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+prepareTrees.exe BB 2018 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+prepareTrees.exe BE 2018 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+cd input/
+source haddsamples.sh #it will merge the signal files, data are done by hand. 
+```
+</p>
+</details>
+
+Finally, the files will be under the `$CMSSW_BASE/src/diphoton-analysis/input/trees` folder. Depending on your space in eos and afs feel free to delete the *.root files, that were used to produce the ones in the tree directory. But, it is really small both in size and in numbers. 
+
+## Second step : Fit response and gen distribution 
+
+Now that we have the input in the format we want, we can continue to the core of the work. Second step is to
+fit the response distribution of the reduced mass and the generator level shape with a Double Crystal Ball
+function. The reduced mass is defined as the difference between the reconstructed diphoton mass in the
+event and the true mass of the event.
+
+The main code is prepareWorkspaces.cc . It will read in the trees from the previous step and will produce workspaces for each input sample that contains the fitted Double Crystal Ball functions to the response and the gen level distributions.
+
+It takes as arguments the year, the path to input signal samples and the path to output workspaces. 
+Since the output workspaces will be used later, we put them in "input/YEAR/workspaces",while the 
+relevant fits for the reduced mass in "input/YEAR/responsefcnfit" and for the generated mass "input/YEAR/mgen". 
+There will also be two files with the fits results. 
+
+In more detail, AddSigData will create the datasets with the appropriate variables (massReduced, mgg,
+mggGen) for all categories plus one for the full data without categorization. Then, sigModelResponseFcnFit will 
+fit the reduced mass for each sample and sigModelGenFcnFit performs the generated mass fit. For the moment, for 
+the generated mass fit the total data are fitted here without categorization. 
+
+Due to many samples it will take some time to run the recipe below. 
+<details><summary>Recipe for second step</summary>
+<p>
+
+```
+#make some structure
+mkdir -p input/{2016,2017,2018}/workspaces
+mkdir -p input/{2016,2017,2018}/responsefcnfit
+mkdir -p input/{2016,2017,2018}/mgen
+
+prepareWorkspaces.exe 2017 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+
+prepareWorkspaces.exe 2018 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+
+#To easily check all plots put them in a www area
+for i in {2016,2017,2018}; do echo $i; 
+mkdir -p /eos/user/a/apsallid/www/exodiphotons/$i
+mkdir -p /eos/user/a/apsallid/www/exodiphotons/$i/slides
+cp input/$i/resp_fits_$i.txt /eos/user/a/apsallid/www/exodiphotons/$i/.; 
+cp input/$i/gen_fits_$i.txt /eos/user/a/apsallid/www/exodiphotons/$i/.; 
+#cp -r input/$i/mgen /eos/user/a/apsallid/www/exodiphotons/$i/.; 
+#cp -r input/$i/responsefcnfit /eos/user/a/apsallid/www/exodiphotons/$i/.;
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/.; 
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/mgen/.; 
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/responsefcnfit/.; 
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/slides/.; 
+#Usually I show a plot or two in the slides 
+cp input/$i/responsefcnfit/RSGraviton_responsefcnfitcb_cat*_M1250_k_001*.png /eos/user/a/apsallid/www/exodiphotons/$i/slides/.; 
+cp input/$i/responsefcnfit/GluGluSpin0_responsefcnfitcb_cat*_M1250_k_1p4*.png /eos/user/a/apsallid/www/exodiphotons/$i/slides/.; 
+cp input/$i/mgen/GluGluSpin0_mgen_cat*_M1250_k_1p4*.png /eos/user/a/apsallid/www/exodiphotons/$i/slides/.; 
+cp input/$i/mgen/RSGraviton_mgen_cat*_M1250_k_001*.png /eos/user/a/apsallid/www/exodiphotons/$i/slides/.; 
+done
+```
+</p>
+</details>
 
