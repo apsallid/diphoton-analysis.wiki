@@ -150,8 +150,7 @@ event and the true mass of the event.
 
 The main code is prepareWorkspaces.cc . It will read in the trees from the previous step and will produce workspaces for each input sample that contains the fitted Double Crystal Ball functions to the response and the gen level distributions.
 
-It takes as arguments the year, the path to input signal samples and the path to output workspaces. 
-Since the output workspaces will be used later, we put them in "input/YEAR/workspaces",while the 
+It takes as arguments the year, the path to input signal samples, the path to output workspaces and the name of the signal wanted to process (if `all` it will run through all samples). Since the output workspaces will be used later, we put them in "input/YEAR/workspaces",while the 
 relevant fits for the reduced mass in "input/YEAR/responsefcnfit" and for the generated mass "input/YEAR/mgen". 
 There will also be two files with the fits results. 
 
@@ -171,9 +170,9 @@ mkdir -p input/{2016,2017,2018}/workspaces
 mkdir -p input/{2016,2017,2018}/responsefcnfit
 mkdir -p input/{2016,2017,2018}/mgen
 
-prepareWorkspaces.exe 2017 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+prepareWorkspaces.exe 2017 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input" all
 
-prepareWorkspaces.exe 2018 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input"
+prepareWorkspaces.exe 2018 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input" all
 
 #To easily check all plots put them in a www area
 for i in {2016,2017,2018}; do echo $i; 
