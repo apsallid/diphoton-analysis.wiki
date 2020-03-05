@@ -3,7 +3,7 @@ we will describe each one.
 
 ## First step : Prepare trees
 
-The structure of the output files by the official diphoton-analysis is not the desired one for performing the parametric signal fit with RooFit. RooFit needs a tree-branch structure where the branch must be the variable we want to import. Apart from that, it is helpful to include the GenDiphoton variables in a single tree than to have them in a separate one (tree or file). For this reason, we restructure the input files using the prepareTrees.cc code. 
+The structure of the output files by the official diphoton-analysis is not the desired one for performing the parametric signal fit with RooFit. RooFit needs a tree-branch structure where the branch must be the variable we want to import. Apart from that, it is helpful to include the GenDiphoton variables in a single tree than to have them in a separate one (tree or file). For this reason, we restructure the input files using the prepareTrees.cc code. In this code, the selection is applied and the final trees are normalized to 1/fb leaving the final normalization for the signalNorm.cc code that will be described in another wiki page. 
 
 We need to work with the RS spin 2 and Heavy Higgs spin 0 samples. For later, we will need data, so 
 we will produce these trees also. 
