@@ -297,7 +297,7 @@ created are plotted one on top of the other. In this way, data and final shape c
 
 In order of the code to run it needs the year, the path to the input sample trees, the path to the input workspaces that contain the reconstructed dataset, the path where the workspaces with the parametric signal model is and the coupling. It will produce, apart from the comparison plot of the two shapes, a txt file with info on the goodness of the fit. 
 
-<details><summary>Recipe for fourth step</summary>
+<details><summary>Recipe for fifth step</summary>
 <p>
 
 ```
@@ -336,5 +336,50 @@ done;
 ```
 </p>
 </details>
+
+## Sixth step : Calculate parametric signal nuisances
+
+This code creates plots with the amount of smearing in the signal model, so that we can better see what 
+is going to be in the param line of the datacard. It takes as input the year, the path to the input sample trees, the path where the workspaces with the parametric signal model is, the path where the output plots will be placed and the coupling.
+
+<details><summary>Recipe for sixth step</summary>
+<p>
+
+```
+#make some structure
+for i in {2016,2017,2018}; do echo $i; 
+mkdir -p output/${i}/FinalParametricShape/systematics; 
+mkdir -p /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape/systematics;
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape/systematics/.;
+done;
+
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
+#2017
+testSystematics.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/output/2017/FinalParametricShape/systematics" "kMpl001"
+testSystematics.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/output/2017/FinalParametricShape/systematics" "kMpl01"
+testSystematics.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/output/2017/FinalParametricShape/systematics" "kMpl02"
+testSystematics.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/output/2017/FinalParametricShape/systematics" "0p014"
+testSystematics.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/output/2017/FinalParametricShape/systematics" "1p4"
+testSystematics.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/output/2017/FinalParametricShape/systematics" "5p6"
+#2018
+testSystematics.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/output/2018/FinalParametricShape/systematics" "kMpl001"
+testSystematics.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/output/2018/FinalParametricShape/systematics" "kMpl01"
+testSystematics.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/output/2018/FinalParametricShape/systematics" "kMpl02"
+testSystematics.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/output/2018/FinalParametricShape/systematics" "0p014"
+testSystematics.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/output/2018/FinalParametricShape/systematics" "1p4"
+testSystematics.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/output/2018/FinalParametricShape/systematics" "5p6"
+
+#Save in webpage for quick inspection
+for i in {2017,2018}; do echo $i; 
+cp ${mainpath}/output/$i/FinalParametricShape/systematics/*.png /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape/systematics/.;
+done;
+
+```
+</p>
+</details>
+
+
+
 
 
