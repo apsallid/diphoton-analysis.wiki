@@ -290,6 +290,51 @@ done;
 </p>
 </details>
 
+## Fifth step : Test the final shape against the reconstructed one 
 
+We should test the final parametric signal shape against the reconstructed one. The code for this task is testShapes.cc . The input reconstructed dataset and the final parametric shape that was previously 
+created are plotted one on top of the other. In this way, data and final shape can be inspected.
+
+In order of the code to run it needs the year, the path to the input sample trees, the path to the input workspaces that contain the reconstructed dataset, the path where the workspaces with the parametric signal model is and the coupling. It will produce, apart from the comparison plot of the two shapes, a txt file with info on the goodness of the fit. 
+
+<details><summary>Recipe for fourth step</summary>
+<p>
+
+```
+
+#make some structure
+for i in {2016,2017,2018}; do echo $i; 
+mkdir -p output/${i}/FinalParametricShape/comparison; 
+mkdir -p /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape/comparison;
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape/comparison/.;
+done;
+
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
+#2017
+testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl001"
+testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl01"
+testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl02"
+testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "0p014"
+testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "1p4"
+testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "5p6"
+
+#2018
+testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl001"
+testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl01"
+testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl02"
+testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "0p014"
+testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "1p4"
+testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "5p6"
+
+#Save in webpage for quick inspection
+for i in {2017,2018}; do echo $i; 
+cp ${mainpath}/output/$i/FinalParametricShape/comparison/*.png /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape/comparison/.;
+done;
+
+
+```
+</p>
+</details>
 
 
