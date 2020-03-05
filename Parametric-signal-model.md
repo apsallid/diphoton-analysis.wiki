@@ -233,6 +233,62 @@ done
 </p>
 </details>
 
+## Fourth step : Final Shapes
+
+Finally, we are ready to build the parametric signal model. The relevant code is prepareParametricShape.cc . The basic function is plotAllSignalsAsimov. From the previous step workspaces, it will read the final double Crystal Ball function and :
+- Compute the FWHM for each category.
+- Compute all double Crystal Ball parameters for each mass (mean,sigma, αL/R , nL/R) and category.
+- Fit all the DCB parameters with a polynomial function with mX as the only independent variable.
+- Create final_shape for each category and each width hypothesis.
+  
+Plots will be saved for all the tasks in the above procedure in output/YEAR/FinalParametricShape/plots . To have a better view, we will run one year and coupling each time. 
+
+<details><summary>Recipe for fourth step</summary>
+<p>
+
+```
+#make some structure
+for i in {2016,2017,2018}; do echo $i; 
+mkdir -p output/${i}/FinalParametricShape/workspaces; 
+mkdir -p output/${i}/FinalParametricShape/plots; 
+mkdir -p /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape;
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape;
+done;
+
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
+#2017
+#RS
+prepareParametricShape.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl001"
+prepareParametricShape.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl01"
+prepareParametricShape.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl02"
+#Heavy Higgs
+prepareParametricShape.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "0p014"
+prepareParametricShape.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "1p4"
+prepareParametricShape.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "5p6"
+#2018
+#RS
+prepareParametricShape.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl001"
+prepareParametricShape.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl01"
+prepareParametricShape.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl02"
+#Heavy higgs
+prepareParametricShape.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "0p014"
+prepareParametricShape.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "1p4"
+prepareParametricShape.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "5p6"
+
+#Or run all of them
+#no 2016 samples at the moment of writing
+for i in {2017,2018}; do echo $i; for coup in {"kMpl001","kMpl01","kMpl02","0p014","1p4","5p6"}; prepareParametricShape.exe $i "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" ${coup}; done; done
+
+To view all plots easily put them in eos www. 
+for i in {2017,2018}; do echo $i; 
+cp -r ${mainpath}/output/$i/FinalParametricShape/plots/*.png /eos/user/a/apsallid/www/exodiphotons/$i/FinalParametricShape;
+done;
+
+
+```
+</p>
+</details>
 
 
 
