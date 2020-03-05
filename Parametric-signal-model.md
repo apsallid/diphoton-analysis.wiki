@@ -196,3 +196,44 @@ done
 </p>
 </details>
 
+## Third step : Convolution and closure test
+
+The next step is to make the convolution of the response and the gen level shape, fit it with a double crystal ball function and make an Asimov dataset from that function. For that task the code is prepareShapes.cc .
+
+It reads the workspaces created in the previous step that contain the fit functions of the response and the generator diphoton mass. Then, the sigModelShapeFcnFit function is responsible for the convolution, throwAsimov for creating/throwing the Asimov dataset and asimovDatasetFcnFit for the fit of that dataset.
+
+It takes as arguments the year, the input signal samples path, the path to input workspaces from the previous step and the path where the output workspaces will be placed. A txt file is created with info on the individual fits to the asimov dataset. 
+
+<details><summary>Recipe for third step</summary>
+<p>
+
+```
+#make some structure
+for i in {2016,2017,2018}; do echo $i; 
+mkdir -p output/${i}/FinalConvShapes; 
+mkdir -p output/${i}/workspaces; 
+prepareShapes.exe $i "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/$i/workspaces" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/output/$i/workspaces"
+done
+
+#Or if you want to run them year by year
+prepareShapes.exe 2017 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/2017/workspaces" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/output/2017/workspaces"
+
+#Beware to put 2018 in all places below
+prepareShapes.exe 2018 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/2018/workspaces" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/output/2018/workspaces"
+
+for i in {2016,2017,2018}; do echo $i; 
+#Copy some for the slides
+mkdir -p /eos/user/a/apsallid/www/exodiphotons/$i/slides;
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/slides/.; 
+cp output/${i}/FinalConvShapes/RSGraviton_mreco_cat*_M1250_k_001*.png /eos/user/a/apsallid/www/exodiphotons/$i/slides;
+cp output/${i}/FinalConvShapes/GluGluSpin0_fitasimov_cat*_M1250_k_0p014*.png /eos/user/a/apsallid/www/exodiphotons/$i/slides;
+done
+
+```
+</p>
+</details>
+
+
+
+
+
