@@ -4,6 +4,8 @@ This wiki page contains instructions on how to run the resonant part of the diph
 We intent to provide relevant wiki pages for all parts of the analysis, so please sent an email 
 in case something is missing or feel free to contribute to it to make it more useful.
 
+[Set up](https://github.com/apsallid/diphoton-analysis/wiki/Set-up)
+
 [Parametric signal model](https://github.com/apsallid/diphoton-analysis/wiki/Parametric-signal-model)
 
 [Signal normalization](https://github.com/apsallid/diphoton-analysis/wiki/Signal-normalization)
