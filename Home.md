@@ -6,4 +6,6 @@ in case something is missing or feel free to contribute to it to make it more us
 
 [Parametric signal model](https://github.com/apsallid/diphoton-analysis/wiki/Parametric-signal-model)
 
+[Signal normalization](https://github.com/apsallid/diphoton-analysis/wiki/Signal-normalization)
+
 
