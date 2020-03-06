@@ -2,7 +2,7 @@ For the official ntuple production the instructions in the main [README.md](http
 
 We started with the apsallid:resdiphoton branch with a first iteration that could only run on 2017 data and RS signal samples. Then, we did a major clean up of the code and generalize it to be able to run through all years (2016,2017,2018) and all signal samples (RS and Heavy Higgs). This latest work is in apsallid:resana branch. We will try to put this code in master at some time in the future. 
 
-<details><summary>Signal Normalization recipe</summary>
+<details><summary>Set up recipe</summary>
 <p>
 
 ```
@@ -13,8 +13,8 @@ cd CMSSW_10_2_13/src
 cmsenv
 #The combine package (always check for the latest recommendations)
 git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
-#The diphoton repository
-#git clone git@github.com:cms-exotica-diphotons/diphoton-analysis  
+#The diphoton repository from my fork
+git clone git@github.com:apsallid/diphoton-analysis  
 #We will make a branch to contain the resonant analysis that until it 
 #will be merged to master, it should always be up to date with master. 
 git checkout -b resana
