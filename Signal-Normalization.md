@@ -24,4 +24,42 @@ The acceptance graphs per category for each coupling are fitted with a second or
 Having the objects from the previous steps we create the RooProduct of the two.
 
 Keep in mind that in the `computefficiency` function the selection is applied. Also, in prepareTrees.cc the 
-selection is applied but normalized to 1/fb. Both codes reads in Chris's initial ntuples. 
+selection is applied but normalized to 1/fb. Both codes reads in Chris's initial ntuples. Furthermore, in order to accelerate running time, first we create a Json file with efficiency (e), acceptance (A) and efficiency times acceptance (exA) and then we read that Json file and perform the task. 
+
+<details><summary>Signal Normalization recipe</summary>
+<p>
+
+```
+#make some structure
+mkdir -p datacards
+for i in {2016,2017,2018}; do echo $i; 
+mkdir -p output/${i}/signalNorm; 
+mkdir -p /eos/user/a/apsallid/www/exodiphotons/$i/signalNorm;
+cp /eos/user/a/apsallid/www/exodiphotons/index.php /eos/user/a/apsallid/www/exodiphotons/$i/signalNorm/.;
+done;
+
+
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
+#With the createJson option the insigname argument is dull and the code will run through all signals.
+#2017 (Both RS and heavy higgs)
+signalNorm.exe 2017 createJson "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/datacards" "${mainpath}/output/2017/signalNorm" "grav"
+#2018 (Both RS and heavy higgs)
+signalNorm.exe 2018 createJson "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/datacards" "${mainpath}/output/2018/signalNorm" "grav"
+
+#2017 RS
+signalNorm.exe 2017 readJson "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/datacards" "${mainpath}/output/2017/signalNorm" "grav"
+#2017 Heavy Higgs
+signalNorm.exe 2017 readJson "${mainpath}/output/2017/FinalParametricShape/workspaces" "${mainpath}/datacards" "${mainpath}/output/2017/signalNorm" "heavyhiggs"
+#2018 RS
+signalNorm.exe 2018 readJson "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/datacards" "${mainpath}/output/2018/signalNorm" "grav"
+#2018 Heavy Higgs
+signalNorm.exe 2018 readJson "${mainpath}/output/2018/FinalParametricShape/workspaces" "${mainpath}/datacards" "${mainpath}/output/2018/signalNorm" "heavyhiggs"
+
+
+```
+</p>
+</details>
+
+
+
