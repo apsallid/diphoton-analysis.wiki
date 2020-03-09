@@ -159,8 +159,7 @@ mggGen) for all categories plus one for the full data without categorization. Th
 fit the reduced mass for each sample and sigModelGenFcnFit performs the generated mass fit. For the moment, for 
 the generated mass fit the total data are fitted here without categorization. 
 
-Due to many samples it will take some time to run the recipe below. I could create a machinery to run jobs and 
-sent to condor like in the bkg bias studies, but not for this iteration. 
+Due to many samples it will take some time to run the recipe below. That's why, I create a machinery to run jobs and sent to condor like in the bkg bias studies. 
 <details><summary>Recipe for second step</summary>
 <p>
 
