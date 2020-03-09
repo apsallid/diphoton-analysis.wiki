@@ -169,9 +169,19 @@ mkdir -p input/{2016,2017,2018}/workspaces
 mkdir -p input/{2016,2017,2018}/responsefcnfit
 mkdir -p input/{2016,2017,2018}/mgen
 
+#The commands below will take long time to run. 
 prepareWorkspaces.exe 2017 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input" all
 
 prepareWorkspaces.exe 2018 "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input/trees" "/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/input" all
+
+#To speed up things, study the scripts, change to your username and path and only then run them
+#Create the jobs
+./createSignalJobs.csh
+#Sent them to condor
+./sendSignalJobs.csh
+
+#Let's make the txt files to see how the fits performed. 
+./gatherfitresults.csh
 
 #To easily check all plots put them in a www area
 for i in {2016,2017,2018}; do echo $i; 
