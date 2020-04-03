@@ -287,7 +287,7 @@ prepareParametricShape.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}
 
 #Or run all of them
 #no 2016 samples at the moment of writing
-for i in {2017,2018}; do echo $i; for coup in {"kMpl001","kMpl01","kMpl02","0p014","1p4","5p6"}; prepareParametricShape.exe $i "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/${i}/workspaces" "${mainpath}/output/${i}/FinalParametricShape/workspaces" ${coup}; done; done
+for i in {2017,2018}; do echo $i; for coup in {"kMpl001","kMpl01","kMpl02","0p014","1p4","5p6"}; do prepareParametricShape.exe $i "${mainpath}/Tools/bin/input/trees" "${mainpath}/output/${i}/workspaces" "${mainpath}/output/${i}/FinalParametricShape/workspaces" ${coup}; done; done;
 
 To view all plots easily put them in eos www. 
 for i in {2017,2018}; do echo $i; 
