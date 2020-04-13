@@ -10,4 +10,6 @@ in case something is missing or feel free to contribute to it to make it more us
 
 [Signal normalization](https://github.com/apsallid/diphoton-analysis/wiki/Signal-normalization)
 
+[Background model](https://github.com/apsallid/diphoton-analysis/wiki/Background-model)
+
 
