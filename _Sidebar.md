@@ -12,5 +12,5 @@
 
 [Signal-normalization]: https://github.com/apsallid/diphoton-analysis/wiki/Signal-normalization
 
-Background-model: https://github.com/apsallid/diphoton-analysis/wiki/Background-model
+[Background-model]: https://github.com/apsallid/diphoton-analysis/wiki/Background-model
 
