@@ -1,6 +1,6 @@
 We will give here details about the background model workflow. 
 
-<details><summary>Copy files and make structure</summary>
+<details><summary>Recipe for the first step</summary>
 <p>
 
 ```
