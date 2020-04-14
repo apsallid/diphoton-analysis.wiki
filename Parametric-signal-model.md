@@ -321,20 +321,20 @@ done;
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
 #2017
-testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl001"
-testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl01"
-testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl02"
-testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "0p014"
-testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "1p4"
-testShapes.exe 2017 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "5p6"
+testShapes.exe 2017 "${mainpath}/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl001"
+testShapes.exe 2017 "${mainpath}/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl01"
+testShapes.exe 2017 "${mainpath}/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "kMpl02"
+testShapes.exe 2017 "${mainpath}/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "0p014"
+testShapes.exe 2017 "${mainpath}/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "1p4"
+testShapes.exe 2017 "${mainpath}/input/trees" "${mainpath}/input/2017/workspaces" "${mainpath}/output/2017/FinalParametricShape/workspaces" "5p6"
 
 #2018
-testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl001"
-testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl01"
-testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl02"
-testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "0p014"
-testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "1p4"
-testShapes.exe 2018 "${mainpath}/Tools/bin/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "5p6"
+testShapes.exe 2018 "${mainpath}/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl001"
+testShapes.exe 2018 "${mainpath}/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl01"
+testShapes.exe 2018 "${mainpath}/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "kMpl02"
+testShapes.exe 2018 "${mainpath}/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "0p014"
+testShapes.exe 2018 "${mainpath}/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "1p4"
+testShapes.exe 2018 "${mainpath}/input/trees" "${mainpath}/input/2018/workspaces" "${mainpath}/output/2018/FinalParametricShape/workspaces" "5p6"
 
 #Save in webpage for quick inspection
 for i in {2017,2018}; do echo $i; 
