@@ -26,6 +26,9 @@ done;
 #variable push_back only one function and compile each time before you run. 
 #In the modelorder variable for the model under consideration first put the current 
 #maximum order you are investigating and when finished put there the chosen order. 
+#In short, choose the model, a high order (2 is good in most cases), check the results, 
+#make the choice of order, put it in modelorder and rerun to have the final workspace to 
+#throw the toys. Repeat for another model. 
 
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
