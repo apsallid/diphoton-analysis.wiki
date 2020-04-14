@@ -24,6 +24,8 @@ done;
 #First run the command below with findorder to true and run each model one by one 
 #to get to the choices of the orders for each family function. So, in the models
 #variable push_back only one function and compile each time before you run. 
+#In the modelorder variable for the model under consideration first put the current 
+#maximum order you are investigating and when finished put there the chosen order. 
 
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
