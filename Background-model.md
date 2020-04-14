@@ -25,6 +25,10 @@ done;
 #to get to the choices of the orders for each family function. So, in the models
 #variable push_back only one function and compile each time before you run. 
 
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
+#2017
+bkgFit.exe 2017 "${mainpath}/input/trees" "${mainpath}/output/2017/bkg" [orderhere]
 
 
 
