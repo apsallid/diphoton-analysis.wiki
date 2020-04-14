@@ -16,11 +16,17 @@ However, there are some criteria that should be satisfied:
 <p>
 
 ```
-
 #make some structure
 for i in {2016,2017,2018}; do echo $i; 
 mkdir -p output/${i}/bkg; 
 done;
+
+#First run the command below with findorder to true and run each model one by one 
+#to get to the choices of the orders for each family function. So, in the models
+#variable push_back only one function and compile each time before you run. 
+
+
+
 
 ```
 </p>
