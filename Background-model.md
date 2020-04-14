@@ -1,5 +1,17 @@
 We will give here details about the background model workflow. 
 
+## First step : Define ansatz and true underline distributions
+
+Initially, the dijet ansatz for the background parametrisation is chosen and 
+the true underlying distribution is constructed by fitting the data events with alternative functional forms.
+
+The alternative functions are a choice from a complete set of families of functions. They are picked 
+so that they, as well as their higher order equivalents, are feasible representations of the background shape.
+However, there are some criteria that should be satisfied:
+* The number of parameters for each function should be small (2-3), since we will inevitably at some point have to be in high energy regions, where there aren't any data points.
+* The goodness of the fit using χ2 (observed) should have a p-value > 1%.
+* ΔNLL is constructed between the current and the previous order function. If the p-value below is more than 0.05, the current order function is assumed too flexible given the data and the procedure terminates having found the highest order suitable function (previous).
+
 <details><summary>Recipe for the first step</summary>
 <p>
 
