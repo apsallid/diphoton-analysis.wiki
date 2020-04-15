@@ -37,7 +37,8 @@ bkgFit.exe 2017 "${mainpath}/input/trees" "${mainpath}/output/2017/bkg" [themode
 
 #Let's see a complete workflow
 #We will run with order to 3, check results and if we end up with a choice we will rerun.
-for year in 2018; do for themodel in {"Laurent","PowerLaw","Atlas","Exponential","Expow","invpow","invpowlin"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; done; done;
+#If there is a tt_$year.txt file, delete it or move it, whatever it is needed. 
+for year in 2018; do for themodel in {"Laurent","PowerLaw","Atlas","Exponential","Expow","invpow","invpowlin"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
 
 
