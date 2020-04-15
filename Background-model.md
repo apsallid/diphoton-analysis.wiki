@@ -32,8 +32,12 @@ done;
 
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
-#2017
-bkgFit.exe 2017 "${mainpath}/input/trees" "${mainpath}/output/2017/bkg" [orderhere]
+#e.g. for 2017
+bkgFit.exe 2017 "${mainpath}/input/trees" "${mainpath}/output/2017/bkg" [themodel] [orderhere]
+
+#Let's see a complete workflow
+#We will run with order to 3, check results and if we end up with a choice we will rerun.
+for year in 2018; do for themodel in {"Laurent","PowerLaw","Atlas","Exponential","Expow","invpow","invpowlin"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; done; done;
 
 
 
