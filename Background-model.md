@@ -21,9 +21,8 @@ for i in {2016,2017,2018}; do echo $i;
 mkdir -p output/${i}/bkg; 
 done;
 
-#First run the command below with findorder to true and run each model one by one 
-#to get to the choices of the orders for each family function. So, in the models
-#variable push_back only one function and compile each time before you run. 
+#First run the command below and run each model one by one 
+#to get to the choices of the orders for each family function. 
 #In the modelorder variable for the model under consideration first put the current 
 #maximum order you are investigating and when finished put there the chosen order. 
 #In short, choose the model, a high order (2 is good in most cases), check the results, 
@@ -40,7 +39,7 @@ bkgFit.exe 2017 "${mainpath}/input/trees" "${mainpath}/output/2017/bkg" [themode
 #If there is a tt_$year.txt file, delete it or move it, whatever it is needed. 
 for year in 2018; do for themodel in {"Laurent","PowerLaw","Atlas","Exponential","Expow","invpow","invpowlin"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
-
+#After inspecting the results rerun with modelorder to the chosen one. 
 
 ```
 </p>
