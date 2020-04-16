@@ -57,11 +57,18 @@ The main code is bias_study.cc . The first time we are going to run it, we shoul
 models vector and put there all the models we have chosen from the first step. We will create 
 the json file that will contain the number of events based on the true underlying distribution 
 h(mγγ) for all mass windows. In the below first run many arguments are dummy, even the structure doesn't 
-exist yet.
+exist yet. Essentially, only the createJson argument is important.
 
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
-bias_study.exe 2017 "${mainpath}/output/bkg" "${mainpath}/output/bkg/biasfiles/2017/finaloutput" Expow 1 2 createJson
+for year in 2017; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" Expow 1 2 createJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" Expow 1 2 createJson; done;
+
+Now that we have the windows norm json file we will read it and proceed to throw and fit toys using some 
+scripts to sent them to condor. But first put analyzebiasaftertoys to false, comment out all the models in the models vector and recompile. Run the test command below to see that things work or better after th
+
+for year in 2017; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/${year}/bkg/biasfiles/finaloutput" Expow 1 2 readJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/${year}/bkg/biasfiles/finaloutput" Expow 1 2 readJson; done;
+
+bias_study.exe 2017 "${mainpath}/output/bkg" "${mainpath}/output/2017/bkg/biasfiles/finaloutput" Expow 1 5 createJson
 
 
 
