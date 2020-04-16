@@ -53,6 +53,17 @@ details><summary>Recipe for the second step</summary>
 <p>
 
 ```
+The main code is bias_study.cc . The first time we are going to run it, we should go to the 
+models vector and put there all the models we have chosen from the first step. We will create 
+the json file that will contain the number of events based on the true underlying distribution 
+h(mγγ) for all mass windows. In the below first run many arguments are dummy, even the structure doesn't 
+exist yet.
+
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
+
+
+
 
 ```
 </p>
