@@ -64,11 +64,30 @@ export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditerati
 for year in 2017; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" Expow 1 2 createJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" Expow 1 2 createJson; done;
 
 Now that we have the windows norm json file we will read it and proceed to throw and fit toys using some 
-scripts to sent them to condor. But first put analyzebiasaftertoys to false, comment out all the models in the models vector and recompile. Run the test command below to see that things work or better after th
+scripts to sent them to condor. But first put analyzebiasaftertoys to false, comment out all the models in the models vector and recompile. There are two options at the moment. One is to run the test command below to see that things work. 
 
 for year in 2017; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/${year}/bkg/biasfiles/finaloutput" Expow 1 2 readJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/${year}/bkg/biasfiles/finaloutput" Expow 1 2 readJson; done;
 
-bias_study.exe 2017 "${mainpath}/output/bkg" "${mainpath}/output/2017/bkg/biasfiles/finaloutput" Expow 1 5 createJson
+Another option is to create the jobs that will throw and fit the toys. You should open and inspect the 
+scripts to alter them to your path. 
+
+#First create them. 
+./createBias_multiplejobs_advanced.csh
+#Then send them. 
+./sendBiasJobs.csh
+#Once finished, merge them 
+./mergeBiasJobs.csh
+
+The test command with the above scripts is something like
+/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/Parallel/setupBias.sh 1 1 2017 /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/output/2017/bkg Laurent 97001
+
+
+
+
+
+
+
+
 
 
 
