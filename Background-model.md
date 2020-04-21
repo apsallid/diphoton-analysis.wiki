@@ -49,7 +49,7 @@ for year in 2018; do for themodel in {"Laurent","PowerLaw","Atlas","Exponential"
 
 With the true underlying distribution h(mγγ) at hand, we will throw unbinned toy experiments corresponding to number of events which are expected on data for the relevant luminosity from h(mγγ). For each of the toy experiments, an unbinned maximum likelihood fit is performed to obtain the dijet function and the number of predicted bkg events. This number is compared with h(mγγ) in several mass windows and the pull test statistic is constructed, |median( Nfit – Ntrue )/σfit |<0.5 . If the criterion above is not met, the pull test statistics is modified as follows: |median( Nfit – Ntrue )/(σfit + bias term)|<0.5 .
 
-<details><summary>Recipe for the first step</summary>
+<details><summary>Recipe for the second step</summary>
 <p>
 
 ```
@@ -81,7 +81,7 @@ scripts to alter them to your path.
 The test command with the above scripts is something like
 /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/Parallel/setupBias.sh 1 1 2017 /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis/output/2017/bkg Laurent 97001
 
-
+Now, put analyzebiasaftertoys to true, choose the models you merged and put them in the models vector and recompile. 
 
 
 
