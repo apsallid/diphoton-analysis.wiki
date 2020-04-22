@@ -47,6 +47,10 @@ for year in 2018; do for themodel in {"Laurent","PowerLaw","Atlas","Exponential"
 
 ## Second step : Bias study - Toys
 
+Since more functions than the one we choose (dijet) describe the background, the question we should 
+ask is : are we underestimating the number of events with this choice? To be on the safe side, we will 
+increase the uncertainty on the mean number of estimated background events by introducing a bias factor. 
+Furthemore, the background model will be modified with to include an additional term which has the same distribution as the signal that hypothesis being tested. is bias factor will have to 
 With the true underlying distribution h(mγγ) at hand, we will throw unbinned toy experiments corresponding to number of events which are expected on data for the relevant luminosity from h(mγγ). For each of the toy experiments, an unbinned maximum likelihood fit is performed to obtain the dijet function and the number of predicted bkg events. This number is compared with h(mγγ) in several mass windows and the pull test statistic is constructed, |median( Nfit – Ntrue )/σfit |<0.5 . 
 
 <details><summary>Recipe for the second step</summary>
