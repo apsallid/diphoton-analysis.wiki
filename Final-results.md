@@ -26,3 +26,21 @@ makeDatacardRes.exe 2017 grav
 ```
 </p>
 </details>
+
+## Second step : Yiels, limits and final results
+
+Prefer to have a directory for all the results in the datacards directory. 
+
+<details><summary>Recipe for the second step</summary>
+<p>
+
+```
+#make some structure
+mkdir FinalResults
+
+
+```
+</p>
+</details>
+
+
