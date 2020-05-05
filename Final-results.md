@@ -27,11 +27,31 @@ makeDatacardRes.exe 2017 grav
 </p>
 </details>
 
-## Second step : Yiels, limits and final results
+## Second step : Standard checks
+
+We follow the procedure mentioned [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsWG/HiggsPAGPreapprovalChecks).
+
+ 
+
+
+<details><summary>Recipe for the second step</summary>
+<p>
+
+```
+#make some structure
+mkdir -p FinalResults/StandardChecks
+
+
+```
+</p>
+</details>
+
+
+## Third step : Yiels, limits and final results
 
 Prefer to have a directory for all the results in the datacards directory. 
 
-<details><summary>Recipe for the second step</summary>
+<details><summary>Recipe for the third step</summary>
 <p>
 
 ```
