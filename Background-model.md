@@ -1,3 +1,32 @@
+# Bias study
+
+In the past several different methods for estimating the bias of the choice of a background model were studied. 
+In this first method we will use combine to generate and fit toys with the same and different functions. 
+
+# First step : Generate and fit toys
+
+We have developed scripts in the ParallelForCombine folder that performs the generation and fitting 
+
+<details><summary>Recipe for the first step</summary>
+<p>
+
+```
+#make some structure although the scripts will take care of that. 
+for i in {2016,2017,2018}; do echo $i; 
+mkdir -p output/${i}/combine_bias; 
+done;
+
+You should open and inspect the scripts to alter them to your path. 
+
+
+```
+</p>
+</details>
+
+
+
+# Alternative bias study
+
 We will give here details about the background model workflow. 
 
 ## First step : Define ansatz and true underline distributions
@@ -20,6 +49,11 @@ However, there are some criteria that should be satisfied:
 for i in {2016,2017,2018}; do echo $i; 
 mkdir -p output/${i}/bkg; 
 done;
+
+```
+</p>
+</details>
+
 
 #First run the command below and run each model one by one 
 #to get to the choices of the orders for each family function. 
