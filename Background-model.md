@@ -53,11 +53,6 @@ for i in {2016,2017,2018}; do echo $i;
 mkdir -p output/${i}/bkg; 
 done;
 
-```
-</p>
-</details>
-
-
 #First run the command below and run each model one by one 
 #to get to the choices of the orders for each family function. 
 #In the modelorder variable for the model under consideration first put the current 
