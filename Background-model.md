@@ -13,16 +13,27 @@ We have developed scripts in the ParallelForCombine folder that performs the gen
 ```
 #make some structure although the scripts will take care of that. 
 for i in {2016,2017,2018}; do echo $i; 
-mkdir -p output/${i}/combine_bias; 
+mkdir -p output/${i}/combine_bias/plots; 
 done;
 
 You should open and inspect the scripts to alter them to your path. 
-
 
 ```
 </p>
 </details>
 
+# Second step : Fit pulls and estimate the bias
+
+The results of the previous step are now in `finaloutput` folder. The main code here is `Tools/bin/combine_bias_study.cc`
+
+<details><summary>Recipe for the second step</summary>
+<p>
+
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
+```
+</p>
+</details>
 
 ------------------------------------------------------------------------------
 
