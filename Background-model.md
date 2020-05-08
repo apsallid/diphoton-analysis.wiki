@@ -31,6 +31,10 @@ The results of the previous step are now in `finaloutput` folder. The main code 
 
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
+for year in 2017; do echo "combine_bias_study.exe ${year} "${mainpath}/output/${year}/combine_bias/finaloutput" "${mainpath}/output/${year}/combine_bias/plots" "; combine_bias_study.exe ${year} "${mainpath}/output/${year}/combine_bias/finaloutput" "${mainpath}/output/${year}/combine_bias/plots"; done;
+
+for year in 2018; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/${year}/bkg/biasfiles/finaloutput" Expow 1 2 readJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/${year}/bkg/biasfiles/finaloutput" Expow 1 2 readJson; done;
+
 ```
 </p>
 </details>
