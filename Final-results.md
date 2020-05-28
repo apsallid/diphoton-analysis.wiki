@@ -75,7 +75,8 @@ mkdir -p FinalResults/Limits
 
 #To produce the plot run the command with the above output txt file as input : 
 root.exe plotLimit.C\(\"finalResults_${signal}_${coupling}_${year}.txt\"\)
-
+#2017 RS
+plotLimit.exe finalResults_grav_kMpl001_2017.txt kMpl001 2017 "${mainpath}//datacards/FinalResults/Limits" grav
 
 ```
 </p>
