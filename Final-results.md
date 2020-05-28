@@ -49,14 +49,32 @@ mkdir -p FinalResults/StandardChecks
 
 ## Third step : Yiels, limits and final results
 
-Prefer to have a directory for all the results in the datacards directory. 
+For the observed and expected limits we use the AsymptoticLimits method of combine (more info [here](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/part3/commonstatsmethods/#asymptotic-frequentist-limits)). 
+
+We have a dedicated script for the limit plot: `loopAllMassPoints.csh`. Open and 
+choose the number of mass points to use. After running finishes, one directory `AsymptoticLimits/${year}/${signal}` will contain all the combine output files and 
+`finalResults_${signal}_${coupling}_${year}.txt` file will contain all the necessary info for the limit plot. 
+To produce the plot we have the script `plotLimit.C`.
 
 <details><summary>Recipe for the third step</summary>
 <p>
 
 ```
 #make some structure
-mkdir FinalResults
+mkdir -p FinalResults/Limits
+
+#Then, run (will take some time depending on the mass points number)
+#2017 RS
+./loopAllMassPoints.csh 2017 grav kMpl001
+./loopAllMassPoints.csh 2017 grav kMpl01
+./loopAllMassPoints.csh 2017 grav kMpl02
+#2018 RS
+./loopAllMassPoints.csh 2018 grav kMpl001
+./loopAllMassPoints.csh 2018 grav kMpl01
+./loopAllMassPoints.csh 2018 grav kMpl02
+
+#To produce the plot run the command with the above output txt file as input : 
+root.exe plotLimit.C\(\"finalResults_${signal}_${coupling}_${year}.txt\"\)
 
 
 ```
