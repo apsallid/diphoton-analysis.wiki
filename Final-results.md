@@ -73,8 +73,9 @@ mkdir -p FinalResults/Limits
 ./loopAllMassPoints.csh 2018 grav kMpl01
 ./loopAllMassPoints.csh 2018 grav kMpl02
 
-#To produce the plot run the command with the above output txt file as input : 
-root.exe plotLimit.C\(\"finalResults_${signal}_${coupling}_${year}.txt\"\)
+#To produce the plot run the command with the above output txt file as input :
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
 #2017 RS
 plotLimit.exe finalResults_grav_kMpl001_2017.txt kMpl001 2017 "${mainpath}//datacards/FinalResults/Limits" grav
 
