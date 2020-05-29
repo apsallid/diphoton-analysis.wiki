@@ -77,7 +77,7 @@ mkdir -p FinalResults/Limits
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
 #2017 RS
-plotLimit.exe finalResults_grav_kMpl001_2017 kMpl001 2017 "${mainpath}//datacards/FinalResults/Limits" grav
+plotLimit.exe finalResults_grav_kMpl001_2017 kMpl001 2017 "${mainpath}/datacards/FinalResults/Limits" grav
 
 ```
 </p>
