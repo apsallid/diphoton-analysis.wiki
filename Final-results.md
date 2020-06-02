@@ -56,6 +56,10 @@ choose the number of mass points to use. After running finishes, one directory `
 `finalResults_${signal}_${coupling}_${year}.txt` file will contain all the necessary info for the limit plot. 
 To produce the plot we have the script `plotLimit.C`.
 
+For the observed and expected significance or p-value we use the Significance method of combine (more info [here](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/part3/commonstatsmethods/#asymptotic-significances)).
+
+The same script is used (`loopAllMassPoints.csh`), but you should open it and add to `methods` variable `ObsSignificance` and `ExpSignificance`. 
+
 <details><summary>Recipe for the third step</summary>
 <p>
 
@@ -78,6 +82,18 @@ export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditerati
 
 #2017 RS
 plotLimit.exe finalResults_grav_kMpl001_2017 kMpl001 2017 "${mainpath}/datacards/FinalResults/Limits" grav
+
+#For the observed and expected significance run the same script as above but open and edit as mentioned. 
+#We do not wish to give this as an extra argument so that the user open and inspect the scripts. 
+#So, go to `${mainpath}/datacards/FinalResults` and merge the output. We need `combineHarvester.py` and 
+#`makeCombinePlots.py` from the Hgg group. 
+
+#merge 
+./combineHarvester.py --hadd combineJobs13TeV
+
+#make plot
+../makeCombinePlots.py -m pval -f "${mainpath}/datacards/FinalResults/combineJobs13TeV/ObsSignificance/All/All.root -c 1 -s 1 -w 2 -x 500,2900 -y 1e-4,1 -n Observed -t '41.527 fb^{-1} (13TeV)' -o pval13TeV-observed -b --coupling kMpl001 
+
 
 ```
 </p>
