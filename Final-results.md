@@ -91,8 +91,15 @@ plotLimit.exe finalResults_grav_kMpl001_2017 kMpl001 2017 "${mainpath}/datacards
 #merge 
 ./combineHarvester.py --hadd combineJobs13TeV
 
+#make dedicated directory to hold results for each method. e.g
+mkdir ObsSignificance
+cd ObsSignificance
+
 #make plot
-../makeCombinePlots.py -m pval -f "${mainpath}/datacards/FinalResults/combineJobs13TeV/ObsSignificance/All/All.root -c 1 -s 1 -w 2 -x 500,2900 -y 1e-4,1 -n Observed -t '41.527 fb^{-1} (13TeV)' -o pval13TeV-observed -b --coupling kMpl001 
+#2017 RS
+../makeCombinePlots.py -m pval -f "${mainpath}/datacards/FinalResults/combineJobs13TeV/2017/grav/kMpl001/ObsSignificance/All/All.root" -c 1 -s 1 -w 2 -x 500,2900 -y 1e-4,1 -n Observed -t '41.527 fb^{-1} (13TeV)' -o pval13TeV_observed_kMpl001 -b --coupling kMpl001 
+../makeCombinePlots.py -m pval -f "${mainpath}/datacards/FinalResults/combineJobs13TeV/2017/grav/kMpl01/ObsSignificance/All/All.root" -c 1 -s 1 -w 2 -x 500,2900 -y 1e-4,1 -n Observed -t '41.527 fb^{-1} (13TeV)' -o pval13TeV_observed_kMpl01 -b --coupling kMpl01 
+../makeCombinePlots.py -m pval -f "${mainpath}/datacards/FinalResults/combineJobs13TeV/2017/grav/kMpl02/ObsSignificance/All/All.root" -c 1 -s 1 -w 2 -x 500,2900 -y 1e-4,1 -n Observed -t '41.527 fb^{-1} (13TeV)' -o pval13TeV_observed_kMpl02 -b --coupling kMpl02 
 
 
 ```
