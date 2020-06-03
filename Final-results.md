@@ -80,8 +80,14 @@ mkdir -p FinalResults/Limits
 #To produce the plot run the command with the above output txt file as input :
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
+mkdir Limits
+cd Limits
+
 #2017 RS
-plotLimit.exe finalResults_grav_kMpl001_2017 kMpl001 2017 "${mainpath}/datacards/FinalResults/Limits" grav
+plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/2017/grav/kMpl001/AsymptoticLimits/All/finalResults" kMpl001 2017 "${mainpath}/datacards/FinalResults/Limits" grav
+plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/2017/grav/kMpl01/AsymptoticLimits/All/finalResults" kMpl01 2017 "${mainpath}/datacards/FinalResults/Limits" grav
+plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/2017/grav/kMpl02/AsymptoticLimits/All/finalResults" kMpl02 2017 "${mainpath}/datacards/FinalResults/Limits" grav
+
 
 #For the observed and expected significance run the same script as above but open and edit as mentioned. 
 #We do not wish to give this as an extra argument so that the user open and inspect the scripts. 
