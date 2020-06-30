@@ -79,13 +79,24 @@ done;
 
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
 
-#e.g. for 2017
-bkgFit.exe 2017 "${mainpath}/input/trees" "${mainpath}/output/2017/bkg" [themodel] [orderhere]
-
 #Let's see a complete workflow
 #We will run with order to 3, check results and if we end up with a choice we will rerun.
 #If there is a tt_$year.txt file, delete it or move it, whatever it is needed. 
-for year in 2018; do for themodel in {"Laurent","PowerLaw","Atlas","Exponential","Expow","invpow","invpowlin"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 3; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
+export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
+
+# All models are 
+# {"pow","Laurent","PowerLaw","Atlas","Exponential","VVdijet","expow","Expow","invpow","invpowlin","moddijet","dijet"}
+# {"expow","Expow"}
+rm tt_2016.txt tt_2017.txt tt_2018.txt
+
+#Each category is run separately and the results are appended to tt_$year.txt file. 
+#Either expand the year variable with all years in an array or just run each year 
+#one by one to have better handle of the results. 
+#EBEB
+for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Atlas","Exponential","VVdijet","expow","invpow","invpowlin","moddijet","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
+
+#EBEE
+for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Atlas","Exponential","VVdijet","expow","invpow","invpowlin","moddijet","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
 #After inspecting the results rerun with modelorder to the chosen one. 
 
