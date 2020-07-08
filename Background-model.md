@@ -109,6 +109,15 @@ for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Exponential","
 # EBEE: {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}
 for year in 2016; do for themodel in {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
+# Now, copy the root files with the bkg fit distributions to the datacard folder
+# EBEB: {"pow","Laurent","PowerLaw","Exponential","dijet"}
+for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Exponential","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEB_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEB_${year}.root datacards/.; done; done;
+
+# EBEE: {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}
+for year in 2016; do for themodel in {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/.; done; done;
+
+#In the back up document analysis note you can put the results fit tex table, the final order choice table, 
+the final alternative distributions to be used. 
 
 
 ```
