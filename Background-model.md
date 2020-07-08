@@ -98,7 +98,18 @@ for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Atlas","Expone
 #EBEE
 for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Atlas","Exponential","VVdijet","expow","invpow","invpowlin","moddijet","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
-#After inspecting the results rerun with modelorder to the chosen one. 
+#After inspecting the results rerun with modelorder to the chosen one. Save the tt_$year.txt file or 
+#write it in the tex file at once because we will delete it. 
+rm tt_2016.txt tt_2017.txt tt_2018.txt
+
+#2016 chosen
+# EBEB: {"pow","Laurent","PowerLaw","Exponential","dijet"}
+for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Exponential","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
+
+# EBEE: {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}
+for year in 2016; do for themodel in {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
+
+
 
 ```
 </p>
