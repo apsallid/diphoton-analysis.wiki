@@ -126,6 +126,20 @@ for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Exponential","
 # EBEE: {"pow","Laurent","Exponential","VVdijet","dijet"}
 for year in 2016; do for themodel in {"pow","Laurent","Exponential","VVdijet","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/." ; cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done; done;
 
+#It is nice to have all models finally chosen in one plot. This is done with the old bias_study.cc 
+#code. Old in the sense of not using that for the bias study anymore, but the combine_bias_study.cc one. 
+#So, for the all pdf models in one plot go and run only the first part of the bias_study.cc after you have 
+#added on top the relevant year models. Inevitably, some arguments below are dummy.
+for year in 2016; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" pow 1 2 createJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" pow 1 2 createJson; done;
+
+#You can find the output in output/${year}/bkg/Bkg_AllModels_CAT_${year}.png or the log ones. Copy them also to 
+#the tex directory. 
+for year in 2016; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_AllModels_EBEB_${year}*.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/."; cp ${mainpath}/output/${year}/bkg/Bkg_AllModels_EBEB_${year}*.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done;
+
+for year in 2016; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_AllModels_EBEE_${year}*.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/."; cp ${mainpath}/output/${year}/bkg/Bkg_AllModels_EBEE_${year}*.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done;
+
+
+
 
 ```
 </p>
