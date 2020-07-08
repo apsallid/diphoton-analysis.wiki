@@ -117,7 +117,14 @@ for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Exponential","
 for year in 2016; do for themodel in {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/.; done; done;
 
 #In the back up document analysis note you can put the results fit tex table, the final order choice table, 
-the final alternative distributions to be used. 
+the final alternative distributions to be used. Alter the following to your path
+
+#Background plots 2016
+# EBEB: {"pow","Laurent","PowerLaw","Exponential","dijet"}
+for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Exponential","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat0_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/."; cp ${mainpath}/output/${year}/bkg/Bkg_cat0_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.;done; done;
+
+# EBEE: {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}
+for year in 2016; do for themodel in {"pow","Laurent","Exponential","VVdijet","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/." ; cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done; done;
 
 
 ```
