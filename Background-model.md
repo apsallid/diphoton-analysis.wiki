@@ -130,7 +130,7 @@ for year in 2016; do for themodel in {"pow","Laurent","Exponential","VVdijet","d
 #code. Old in the sense of not using that for the bias study anymore, but the combine_bias_study.cc one. 
 #So, for the all pdf models in one plot go and run only the first part of the bias_study.cc after you have 
 #added on top the relevant year models. Inevitably, some arguments below are dummy.
-for year in 2016; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" pow 1 2 createJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" pow 1 2 createJson; done;
+for year in 2016; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" expow 1 2 createJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" expow 1 2 createJson; done;
 
 #You can find the output in output/${year}/bkg/Bkg_AllModels_CAT_${year}.png or the log ones. Copy them also to 
 #the tex directory. 
