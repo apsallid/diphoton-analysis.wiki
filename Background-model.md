@@ -102,6 +102,7 @@ for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Atlas","Expone
 #write it in the tex file at once because we will delete it. 
 rm tt_2016.txt tt_2017.txt tt_2018.txt
 
+#===================================================================================
 #2016 chosen
 # EBEB: {"pow","Laurent","PowerLaw","Exponential","dijet"}
 for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Exponential","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
@@ -138,6 +139,14 @@ for year in 2016; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_AllModels_EBEB_
 
 for year in 2016; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_AllModels_EBEE_${year}*.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/."; cp ${mainpath}/output/${year}/bkg/Bkg_AllModels_EBEE_${year}*.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done;
 
+#===================================================================================
+#2018 chosen
+rm tt_2018.txt
+# EBEB: {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}
+for year in 2016; do for themodel in {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
+
+# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","expow","invpow","invpowlin","dijet"}
+for year in 2016; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","expow","invpow","invpowlin","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
 
 
