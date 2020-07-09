@@ -146,22 +146,22 @@ rm tt_2018.txt
 # EBEB: {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}
 for year in 2018; do for themodel in {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
-# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","expow","invpow","invpowlin","dijet"}
-for year in 2018; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","expow","invpow","invpowlin","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
+# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}
+for year in 2018; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
 # Now, copy the root files with the bkg fit distributions to the datacard folder
 # EBEB: {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}
 for year in 2018; do for themodel in {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEB_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEB_${year}.root datacards/.; done; done;
 
-# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","expow","invpow","invpowlin","dijet"}
-for year in 2018; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","expow","invpow","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/.; done; done;
+# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}
+for year in 2018; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/.; done; done;
 
 #Background plots 2018
 # EBEB: {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}
 for year in 2018; do for themodel in {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat0_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/."; cp ${mainpath}/output/${year}/bkg/Bkg_cat0_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.;done; done;
 
-# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","expow","invpow","invpowlin","dijet"}
-for year in 2018; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","expow","invpow","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/." ; cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done; done;
+# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}
+for year in 2018; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/." ; cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done; done;
 
 #It is nice to have all models finally chosen in one plot. This is done with the old bias_study.cc 
 #code. Old in the sense of not using that for the bias study anymore, but the combine_bias_study.cc one. 
