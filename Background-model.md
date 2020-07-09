@@ -130,7 +130,8 @@ for year in 2016; do for themodel in {"pow","Laurent","Exponential","VVdijet","d
 #It is nice to have all models finally chosen in one plot. This is done with the old bias_study.cc 
 #code. Old in the sense of not using that for the bias study anymore, but the combine_bias_study.cc one. 
 #So, for the all pdf models in one plot go and run only the first part of the bias_study.cc after you have 
-#added on top the relevant year models. Inevitably, some arguments below are dummy.
+#added on top the relevant year models. Then, alter also the modelorder in two places. 
+# Inevitably, some arguments below are dummy.
 for year in 2016; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" expow 1 2 createJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" expow 1 2 createJson; done;
 
 #You can find the output in output/${year}/bkg/Bkg_AllModels_CAT_${year}.png or the log ones. Copy them also to 
@@ -143,30 +144,32 @@ for year in 2016; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_AllModels_EBEE_
 #2017 chosen
 #mv the tt_2017.txt to save it. 
 rm tt_2017.txt
-# EBEB: {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}
-for year in 2017; do for themodel in {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
+# EBEB: {"pow","Laurent","PowerLaw","Exponential","dijet"}
+for year in 2017; do for themodel in {"pow","Laurent","PowerLaw","Exponential","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 0; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
-# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}
-for year in 2017; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
+# EBEE: {"Laurent","Exponential","VVdijet","expow","dijet"}
+for year in 2017; do for themodel in {"Laurent","Exponential","VVdijet","expow","dijet"}; do echo bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; bkgFit.exe $year "${mainpath}/input/trees" "${mainpath}/output/$year/bkg" $themodel 5 1; cat output/$year/bkg/fTestResults_$year.txt >> tt_$year.txt; done; done;
 
 # Now, copy the root files with the bkg fit distributions to the datacard folder
-# EBEB: {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}
-for year in 2017; do for themodel in {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEB_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEB_${year}.root datacards/.; done; done;
+# EBEB: {"pow","Laurent","PowerLaw","Exponential","dijet"}
+for year in 2017; do for themodel in {"pow","Laurent","PowerLaw","Exponential","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEB_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEB_${year}.root datacards/.; done; done;
 
-# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}
-for year in 2017; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/.; done; done;
+# EBEE: {"Laurent","Exponential","VVdijet","expow","dijet"}
+for year in 2017; do for themodel in {"Laurent","Exponential","VVdijet","expow","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_EBEE_${year}.root datacards/.; done; done;
 
 #Background plots 2017
-# EBEB: {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}
-for year in 2017; do for themodel in {"pow","Laurent","PowerLaw","Exponential","VVdijet","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat0_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/."; cp ${mainpath}/output/${year}/bkg/Bkg_cat0_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.;done; done;
+# EBEB: {"pow","Laurent","PowerLaw","Exponential","dijet"}
+for year in 2017; do for themodel in {"pow","Laurent","PowerLaw","Exponential","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat0_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/."; cp ${mainpath}/output/${year}/bkg/Bkg_cat0_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.;done; done;
 
-# EBEE: {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}
-for year in 2017; do for themodel in {"Laurent","PowerLaw","Exponential","VVdijet","invpowlin","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/." ; cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done; done;
+# EBEE: {"Laurent","Exponential","VVdijet","expow","dijet"}
+for year in 2017; do for themodel in {"Laurent","Exponential","VVdijet","expow","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/." ; cp ${mainpath}/output/${year}/bkg/Bkg_cat1_${themodel}*_${year}.png /afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/document/AN-18-234/figures/BackgroundModel/${year}/.; done; done;
 
 #It is nice to have all models finally chosen in one plot. This is done with the old bias_study.cc 
 #code. Old in the sense of not using that for the bias study anymore, but the combine_bias_study.cc one. 
 #So, for the all pdf models in one plot go and run only the first part of the bias_study.cc after you have 
-#added on top the relevant year models. Inevitably, some arguments below are dummy.
+#added on top the relevant year models. Then, alter also the modelorder in two places. 
+#Inevitably, some arguments below are dummy. 
+
 for year in 2017; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" expow 1 2 createJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" expow 1 2 createJson; done;
 
 #You can find the output in output/${year}/bkg/Bkg_AllModels_CAT_${year}.png or the log ones. Copy them also to 
@@ -202,7 +205,8 @@ for year in 2018; do for themodel in {"Laurent","PowerLaw","Exponential","VVdije
 #It is nice to have all models finally chosen in one plot. This is done with the old bias_study.cc 
 #code. Old in the sense of not using that for the bias study anymore, but the combine_bias_study.cc one. 
 #So, for the all pdf models in one plot go and run only the first part of the bias_study.cc after you have 
-#added on top the relevant year models. Inevitably, some arguments below are dummy.
+#added on top the relevant year models. Then, alter also the modelorder in two places. 
+# Inevitably, some arguments below are dummy.
 for year in 2018; do echo "bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" expow 1 2 createJson"; bias_study.exe ${year} "${mainpath}/output/${year}/bkg" "${mainpath}/output/bkg/biasfiles/${year}/finaloutput" expow 1 2 createJson; done;
 
 #You can find the output in output/${year}/bkg/Bkg_AllModels_CAT_${year}.png or the log ones. Copy them also to 
