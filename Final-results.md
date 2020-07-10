@@ -25,6 +25,12 @@ for year in 2018; do for themodel in {"Exponential","invpow","dijet"}; do echo "
 #Run
 for year in {"2016","2017","2018"}; do echo "makeDatacardRes.exe ${year} grav"; makeDatacardRes.exe ${year} grav; done;
 
+#We also need the full Run2 datacard and for this we use the combine machinery. 
+combineCards.py grav_kMpl001_dijet_2016.dat grav_kMpl001_dijet_2017.dat grav_kMpl001_dijet_2018.dat > grav_kMpl001_dijet_fullRun2.dat
+combineCards.py grav_kMpl01_dijet_2016.dat grav_kMpl01_dijet_2017.dat grav_kMpl01_dijet_2018.dat > grav_kMpl01_dijet_fullRun2.dat
+combineCards.py grav_kMpl02_dijet_2016.dat grav_kMpl02_dijet_2017.dat grav_kMpl02_dijet_2018.dat > grav_kMpl02_dijet_fullRun2.dat
+
+
 ```
 </p>
 </details>
