@@ -15,13 +15,15 @@ export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditerati
 
 mkdir datacards
 
-#For now the chosen models are the ones below
+#You can find the chosen models from the background section of the wiki 
+#where we copy files in the datacards folder. 
+
 for year in 2017; do for themodel in {"Laurent","Exponential","Expow","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_${year}.root datacards/.; done; done;
 
 for year in 2018; do for themodel in {"Exponential","invpow","dijet"}; do echo "cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_${year}.root datacards/."; cp ${mainpath}/output/${year}/bkg/bkg_${themodel}_${year}.root datacards/.; done; done;
 
 #Run
-makeDatacardRes.exe 2017 grav
+for year in {"2016","2017","2018"}; do echo "makeDatacardRes.exe ${year} grav"; makeDatacardRes.exe ${year} grav; done;
 
 ```
 </p>
@@ -82,6 +84,9 @@ export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditerati
 
 mkdir Limits
 cd Limits
+
+# Full Run2 RS
+plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/fullRun2/grav/kMpl001/AsymptoticLimits/All/finalResults" kMpl001 fullRun2 "${mainpath}/datacards/FinalResults/Limits" grav
 
 #2017 RS
 plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/2017/grav/kMpl001/AsymptoticLimits/All/finalResults" kMpl001 2017 "${mainpath}/datacards/FinalResults/Limits" grav
