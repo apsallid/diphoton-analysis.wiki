@@ -78,6 +78,10 @@ mkdir -p FinalResults/Limits
 ./loopAllMassPoints.csh 2018 grav kMpl001
 ./loopAllMassPoints.csh 2018 grav kMpl01
 ./loopAllMassPoints.csh 2018 grav kMpl02
+#Full Run2 RS
+./loopAllMassPoints.csh fullRun2 grav kMpl001
+./loopAllMassPoints.csh fullRun2 grav kMpl01
+./loopAllMassPoints.csh fullRun2 grav kMpl02
 
 #To produce the plot run the command with the above output txt file as input :
 export mainpath="/afs/cern.ch/work/a/apsallid/CMS/Hgg/exodiphotons/seconditeration/CMSSW_10_2_13/src/diphoton-analysis"
@@ -87,6 +91,8 @@ cd Limits
 
 # Full Run2 RS
 plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/fullRun2/grav/kMpl001/AsymptoticLimits/All/finalResults" kMpl001 fullRun2 "${mainpath}/datacards/FinalResults/Limits" grav
+plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/fullRun2/grav/kMpl01/AsymptoticLimits/All/finalResults" kMpl01 fullRun2 "${mainpath}/datacards/FinalResults/Limits" grav
+plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/fullRun2/grav/kMpl02/AsymptoticLimits/All/finalResults" kMpl02 fullRun2 "${mainpath}/datacards/FinalResults/Limits" grav
 
 #2017 RS
 plotLimit.exe "${mainpath}/datacards/FinalResults/combineJobs13TeV/2017/grav/kMpl001/AsymptoticLimits/All/finalResults" kMpl001 2017 "${mainpath}/datacards/FinalResults/Limits" grav
